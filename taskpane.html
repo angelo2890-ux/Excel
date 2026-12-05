@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local AI</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font:13px Segoe UI,Arial,sans-serif;display:flex;flex-direction:column;height:100vh;color:#222}
+header{padding:8px 10px;background:#1f6f43;color:#fff;display:flex;justify-content:space-between;align-items:center}
+header b{font-size:14px}button{cursor:pointer}#status2{font-size:11px;margin-left:8px}
+#settings{padding:8px 10px;background:#f3f3f3;border-bottom:1px solid #ddd;display:none}
+#settings input,#settings select{width:100%;margin:2px 0 6px;padding:5px}
+#log{flex:1;overflow:auto;padding:8px}
+.msg{margin:6px 0;padding:7px 9px;border-radius:8px;white-space:pre-wrap;word-wrap:break-word}
+.user{background:#e3f1e9;margin-left:24px}.ai{background:#f1f1f1;margin-right:12px}
+.tool{background:#fff8e1;font-size:12px;color:#665}.err{background:#fde8e8;color:#900}
+footer{padding:8px;border-top:1px solid #ddd}
+textarea{width:100%;height:60px;padding:6px;resize:none}
+.row{display:flex;gap:6px;margin-top:6px;align-items:center;flex-wrap:wrap}
+.row button{padding:6px 10px}#send{background:#1f6f43;color:#fff;border:0;border-radius:4px;flex:1}
+#stop{display:none;background:#b00020;color:#fff;border:0;border-radius:4px}
+label{font-size:12px}
+</style></head><body>
+<header><span><b>Local AI</b><span id="status2"></span></span><span><button id="undo">Undo</button> <button id="gear">⚙</button></span></header>
+<div id="settings">
+ Open WebUI address<input id="url" placeholder="https://your-pc.tailXXXX.ts.net">
+ API key<input id="key" type="password" placeholder="sk-...">
+ Model<select id="model"></select>
+ <button id="save">Save &amp; test</button> <span id="status"></span>
+</div>
+<div id="log"></div>
+<footer>
+ <textarea id="in" placeholder="Ask, or tell me what to change…  (Ctrl+Enter to send)"></textarea>
+ <div class="row"><label><input type="checkbox" id="ctx" checked> selection</label>
+ <label><input type="checkbox" id="confirm" checked> confirm risky edits</label></div>
+ <div class="row"><button id="clear">New chat</button><button id="stop">Stop</button><button id="send">Send</button></div>
+</footer>
+<script src="taskpane.js?v=2"></script>
+</body></html>
